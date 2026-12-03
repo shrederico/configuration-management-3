@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest import TestCase
 
 from src.assembler import parse_program
-from src.isa import format_fields
+from src.isa import OPERATIONS
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -16,20 +16,22 @@ class AssemblerTests(TestCase):
     def test_specification_fields(self):
         """Четыре строки из методички дают точные значения полей."""
         with (EXAMPLES / "specification.csv").open() as source:
-            fields = [format_fields(item) for item in parse_program(source)]
-        self.assertEqual(fields, [
-            "A=10, B=125, C=5",
-            "A=9, B=7, C=14, D=7",
-            "A=7, B=2, C=0",
-            "A=12, B=0, C=5",
+            program = parse_program(source)
+        self.assertEqual([
+            (item.operation.opcode, *item.operands) for item in program
+        ], [
+            (10, 125, 5),
+            (9, 7, 14, 7),
+            (7, 2, 0),
+            (12, 0, 5),
         ])
 
     def test_trimmed_fields_and_blank_rows(self):
         """Парсер поддерживает пробелы и пустые строки."""
         program = parse_program(StringIO("\n load_const , 0 , 7 \n"))
-        self.assertEqual([format_fields(item) for item in program], [
-            "A=10, B=0, C=7",
-        ])
+        instruction, = program
+        self.assertEqual(instruction.operation, OPERATIONS["load_const"])
+        self.assertEqual(instruction.operands, (0, 7))
 
     def test_invalid_input(self):
         """Ошибки указывают номер строки исходного файла."""

@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+OPCODE_WIDTH = 5
+
 
 @dataclass(frozen=True)
 class Operation:
@@ -26,9 +28,3 @@ class Instruction:
 
     operation: Operation
     operands: tuple[int, ...]
-
-
-def format_fields(instruction: Instruction) -> str:
-    """Представляет значения полей в формате эталонов методички."""
-    values = (instruction.operation.opcode, *instruction.operands)
-    return ", ".join(f"{name}={value}" for name, value in zip("ABCD", values))
