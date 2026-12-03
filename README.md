@@ -68,3 +68,17 @@ cat /tmp/kfg3-copy.json
   "18": 7
 }
 ```
+
+## Проверка операции `ne`
+
+Команда `ne` читает число из ячейки по адресу в первом регистре и сравнивает
+со значением второго регистра. В ту же ячейку записывается 0 при равенстве
+и 1 при различии.
+
+```sh
+./run.sh assemble examples/compare.csv /tmp/kfg3-compare.bin
+./run.sh run /tmp/kfg3-compare.bin /tmp/kfg3-compare.json 24 25
+cat /tmp/kfg3-compare.json
+```
+
+Ячейка 24 содержит результат `59 != 59` (0), ячейка 25 — `60 != 59` (1).

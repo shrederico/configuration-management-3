@@ -21,13 +21,12 @@ class Machine:
             OPERATIONS["load_const"]: self.load_const,
             OPERATIONS["load"]: self.load,
             OPERATIONS["store"]: self.store,
+            OPERATIONS["ne"]: self.not_equal,
         }
         offset = 0
         while offset < len(code):
             instruction = decode_instruction(code, offset)
-            handler = handlers.get(instruction.operation)
-            if handler is None:
-                raise ValueError(f"байт {offset}: операция не реализована")
+            handler = handlers[instruction.operation]
             handler(*instruction.operands)
             offset += instruction.operation.size
 
@@ -43,6 +42,12 @@ class Machine:
     def store(self, source: int, base: int) -> None:
         """Сохраняет значение регистра по адресу из другого регистра."""
         self.memory[self.registers[base]] = self.registers[source]
+
+    def not_equal(self, base: int, source: int) -> None:
+        """Сравнивает ячейку с регистром и пишет 0 или 1 в ту же ячейку."""
+        address = self.registers[base]
+        value = self.read_memory(address)
+        self.memory[address] = int(value != self.registers[source])
 
     def read_memory(self, address: int) -> int:
         """Возвращает значение ячейки, для пустой ячейки — ноль."""

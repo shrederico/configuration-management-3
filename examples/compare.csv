@@ -1,0 +1,9 @@
+load_const,59,0
+load_const,24,1
+store,0,1
+ne,1,0
+
+load_const,25,1
+load_const,60,2
+store,2,1
+ne,1,0

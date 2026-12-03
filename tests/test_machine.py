@@ -64,3 +64,8 @@ class MachineTests(TestCase):
             with self.subTest(data=data):
                 with self.assertRaisesRegex(ValueError, f"байт 0: {message}"):
                     Machine().run(bytes.fromhex(data))
+
+    def test_not_equal(self):
+        """Равная ячейка становится нулём, отличающаяся — единицей."""
+        dump = run_example("compare", 24, 25)
+        self.assertEqual(dump, {"24": 0, "25": 1})
