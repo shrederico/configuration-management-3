@@ -1,0 +1,4 @@
+load_const,125,5
+load,7,14,7
+store,2,0
+ne,0,5
